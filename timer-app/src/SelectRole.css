@@ -1,8 +1,10 @@
+/* Container for the role selection section */
 .role-container {
   text-align: center;
   margin-top: 2rem;
 }
 
+/* Group of role selection buttons, centered horizontally with spacing */
 .button-group {
   display: flex;
   justify-content: center;
@@ -10,6 +12,7 @@
   margin-top: 1rem;
 }
 
+/* Individual role selection button styling */
 .roleBtn {
   width: 360px;
   height: 360px;
@@ -21,15 +24,18 @@
   transition: background-color 0.2s;
 }
 
+/* Hover effect for role selection buttons */
 .roleBtn:hover {
   background-color: #ddd;
 }
 
+/* Styling for a selected role button */
 .roleBtn.selected {
   background-color: #4caf50;
   color: white;
 }
 
+/* Styling for the text indicating the selected role */
 .selected-text {
   margin-top: 1rem;
   font-weight: bold;

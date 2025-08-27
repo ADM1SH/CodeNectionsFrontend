@@ -1,3 +1,4 @@
+/* Container for the Tinder-like component. Centers content vertically and horizontally with margin at the top. */
 .tinder-container {
   display: flex;
   flex-direction: column;
@@ -5,6 +6,7 @@
   margin-top: 3rem;
 }
 
+/* Styles for all buttons within the Tinder component. Adds padding, font size, removes border, rounds corners, sets cursor, and spacing. */
 button {
   padding: 0.5rem 1.5rem;
   font-size: 16px;

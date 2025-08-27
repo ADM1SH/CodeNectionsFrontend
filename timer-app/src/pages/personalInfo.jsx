@@ -1,8 +1,11 @@
+// Import necessary React hooks and CSS
 import { useState } from "react"
 import '../PersonalInfo.css'
 import { useNavigate } from "react-router"
 
+// PersonalInfo component: renders a form for user profile input
 export function PersonalInfo() {
+  // State to hold form data
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -12,12 +15,16 @@ export function PersonalInfo() {
     linkedin: "",
     favouriteLanguage: "",
   })
+
+  // Hook for programmatic navigation between pages
   const navigate = useNavigate()
 
+  // Handle input changes for all form fields
   const handleInputChange = (event) => {
     const { name, value } = event.target
     console.log("Input changed:", name, value)
     
+    // Update state dynamically based on input field name
     setFormData((previousKeyValueState) => {
       const updatedFormData = {
         ...previousKeyValueState,
@@ -28,15 +35,18 @@ export function PersonalInfo() {
     })
   }
 
+  // Handle form submission
   const handleSubmit = (event) => {
-    event.preventDefault()
+    event.preventDefault() // Prevent default page reload
     console.log("Form submitted with data:", formData)
-    navigate("/role")
+    navigate("/role") // Navigate to next page after submission
   }
 
+  // JSX for rendering the form
   return (
     <div className="form-wrapper">
       <form onSubmit={handleSubmit} className="form-box">
+        {/* Name input */}
         <label>Name</label>
         <input
           type="text"
@@ -45,6 +55,7 @@ export function PersonalInfo() {
           onChange={handleInputChange}
         />
 
+        {/* Email input */}
         <label>Email</label>
         <input
           type="email"
@@ -53,6 +64,7 @@ export function PersonalInfo() {
           onChange={handleInputChange}
         />
 
+        {/* About You textarea */}
         <label>About You</label>
         <textarea
           name="aboutYou"
@@ -61,6 +73,7 @@ export function PersonalInfo() {
           rows={4}
         />
 
+        {/* Specialisation dropdown */}
         <label>Specialisation</label>
         <select
           name="specialisation"
@@ -75,6 +88,7 @@ export function PersonalInfo() {
           <option value="cybersecurity">Cybersecurity</option>
         </select>
 
+        {/* CGPA input */}
         <label>CGPA</label>
         <input
           type="number"
@@ -83,6 +97,7 @@ export function PersonalInfo() {
           onChange={handleInputChange}
         />
 
+        {/* LinkedIn profile input */}
         <label>LinkedIn Profile</label>
         <input
           type="url"
@@ -92,6 +107,7 @@ export function PersonalInfo() {
           placeholder="https://www.linkedin.com/in/yourprofile"
         />
 
+        {/* Favourite programming language dropdown */}
         <label>Favourite Programming Language</label>
         <select
           name="favouriteLanguage"
@@ -111,6 +127,7 @@ export function PersonalInfo() {
           <option value="PHP">PHP</option>
         </select>
 
+        {/* Submit button */}
         <button type="submit">Submit Profile</button>
       </form>
     </div>
